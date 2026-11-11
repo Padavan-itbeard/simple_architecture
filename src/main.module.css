@@ -1,0 +1,85 @@
+:root {
+  --cp-green: #00ff00;
+  --cp-magenta: #ff00ff;
+  --cp-cyan: #00ffff;
+  --cp-black: #0d0d0d;
+  --cp-yellow: #ffd700;
+  --cp-red: #ff0000;
+}
+
+body {
+  background-color: var(--cp-black);
+  /* CRT scanlines */
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 2px,
+    rgba(0, 255, 0, 0.04) 2px,
+    rgba(0, 255, 0, 0.04) 4px
+  );
+  color: #d1d5db;
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+}
+
+h1,
+h2 {
+  color: var(--cp-green);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-shadow: 0 0 40px rgba(0, 255, 0, 0.5);
+}
+
+.card {
+  padding: 1.5rem;
+  border: 1px solid rgba(0, 255, 0, 0.3);
+  background: rgba(0, 255, 0, 0.05);
+}
+
+.button {
+  padding: 1rem 2rem;
+  border: 1px solid var(--cp-green);
+  background: var(--cp-green);
+  color: #000000;
+  font-family: inherit;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--cp-green);
+  box-shadow: none;
+}
+
+.button--ghost:hover {
+  background: rgba(0, 255, 0, 0.1);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--cp-cyan);
+  outline-offset: 3px;
+}
+
+@keyframes glitch {
+  0%,
+  100% {
+    text-shadow:
+      -2px 0 var(--cp-magenta),
+      2px 0 var(--cp-cyan);
+  }
+  50% {
+    text-shadow:
+      2px 0 var(--cp-magenta),
+      -2px 0 var(--cp-cyan);
+  }
+}
+
+.glitch:hover {
+  animation: glitch 0.3s steps(2) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch:hover {
+    animation: none;
+  }
+}
